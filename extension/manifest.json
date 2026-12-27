@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "B站关注管理器",
+  "version": "1.2.1",
+  "minimum_chrome_version": "116",
+  "description": "搜索和整理自己的 B 站关注，批量调整分组、取消关注，添加备注或导出名单。",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_title": "打开 B站关注管理器",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://space.bilibili.com/*"],
+    "js": ["follow-page.js"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["index.html", "assets/logo.svg"],
+    "matches": ["https://space.bilibili.com/*"]
+  }],
+  "permissions": ["storage", "cookies", "scripting"],
+  "host_permissions": ["https://api.bilibili.com/*", "https://space.bilibili.com/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.hdslb.com https://*.biliimg.com; connect-src https://api.bilibili.com; object-src 'none'; base-uri 'none'; frame-ancestors https://space.bilibili.com"
+  }
+}

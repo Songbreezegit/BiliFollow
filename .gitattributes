@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# The packer embeds the original image bytes in the userscript.
+*.svg -text whitespace=cr-at-eol
+*.png binary
+*.ico binary
+BiliFollow.user.js linguist-generated=true

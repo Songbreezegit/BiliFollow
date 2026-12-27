@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+/.env
+/.env.*
+/preview/
+/离线体验.html
+/*.zip
+/dist/
+/test-results/
+*.log
+.DS_Store
+Thumbs.db
